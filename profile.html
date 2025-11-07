@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Farm Connect</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-seedling me-2"></i>Farm Connect
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="marketplace.html">Marketplace</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="farmers.html">Farmers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                </ul>
+                <!-- User dropdown -->
+                <div class="dropdown user-menu">
+                    <button class="btn btn-light dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-circle me-1"></i><span class="username">Username</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item active" href="profile.html"><i class="fas fa-user me-2"></i>My Profile</a></li>
+                        <li><a class="dropdown-item" href="orders.html"><i class="fas fa-shopping-basket me-2"></i>My Orders</a></li>
+                        <li><a class="dropdown-item farmer-only d-none" href="inventory.html"><i class="fas fa-warehouse me-2"></i>My Inventory</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+                <!-- Cart icon -->
+                <a href="cart.html" class="btn btn-light ms-2 position-relative d-none d-sm-inline-block buyer-only" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="profile-header text-white text-center py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-4 text-lg-end mb-4 mb-lg-0">
+                    <img src="https://via.placeholder.com/150" id="profileImage" alt="Profile Picture" class="rounded-circle img-thumbnail profile-pic">
+                </div>
+                <div class="col-lg-8 text-lg-start">
+                    <h1 class="mb-2" id="userName">User Name</h1>
+                    <p class="mb-2" id="userRole"><i class="fas fa-user-tag me-2"></i>User Role</p>
+                    <p class="mb-2" id="userEmail"><i class="fas fa-envelope me-2"></i>user@example.com</p>
+                    <p class="mb-0" id="joinedDate"><i class="fas fa-calendar-alt me-2"></i>Joined: January 2023</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <!-- Auth Check Alert -->
+            <div class="alert alert-danger auth-check-alert d-none">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                Please <a href="login.html" class="alert-link">log in</a> to view your profile.
+            </div>
+
+            <div class="auth-required-content">
+                <div class="row">
+                    <!-- Profile Navigation -->
+                    <div class="col-md-3 mb-4">
+                        <div class="list-group">
+                            <button class="list-group-item list-group-item-action active" id="profileTabBtn">
+                                <i class="fas fa-user me-2"></i>Profile Details
+                            </button>
+                            <button class="list-group-item list-group-item-action" id="addressTabBtn">
+                                <i class="fas fa-map-marker-alt me-2"></i>Address
+                            </button>
+                            <button class="list-group-item list-group-item-action" id="securityTabBtn">
+                                <i class="fas fa-lock me-2"></i>Security
+                            </button>
+                            <button class="list-group-item list-group-item-action" id="notificationsTabBtn">
+                                <i class="fas fa-bell me-2"></i>Notifications
+                            </button>
+                            <button class="list-group-item list-group-item-action" id="preferencesTabBtn">
+                                <i class="fas fa-cog me-2"></i>Preferences
+                            </button>
+                            
+                            <!-- Farmer-specific options -->
+                            <div class="farmer-only d-none">
+                                <div class="list-group-item list-group-item-section">Farmer Settings</div>
+                                <button class="list-group-item list-group-item-action" id="farmDetailsTabBtn">
+                                    <i class="fas fa-tractor me-2"></i>Farm Details
+                                </button>
+                                <button class="list-group-item list-group-item-action" id="farmingPracticesTabBtn">
+                                    <i class="fas fa-seedling me-2"></i>Farming Practices
+                                </button>
+                            </div>
+                            
+                            <!-- Buyer-specific options -->
+                            <div class="buyer-only d-none">
+                                <div class="list-group-item list-group-item-section">Buyer Settings</div>
+                                <button class="list-group-item list-group-item-action" id="billingTabBtn">
+                                    <i class="fas fa-file-invoice me-2"></i>Billing Information
+                                </button>
+                                <button class="list-group-item list-group-item-action" id="paymentMethodsTabBtn">
+                                    <i class="fas fa-credit-card me-2"></i>Payment Methods
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Content -->
+                    <div class="col-md-9">
+                        <!-- Success/Error Alerts -->
+                        <div class="alert alert-success alert-dismissible fade show d-none" role="alert" id="successAlert">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <span id="successMessage"></span>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        <div class="alert alert-danger alert-dismissible fade show d-none" role="alert" id="errorAlert">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            <span id="errorMessage"></span>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        
+                        <!-- Profile Details Tab -->
+                        <div class="profile-tab active" id="profileTab">
+                            <div class="card">
+                                <div class="card-header bg-white py-3">
+                                    <h5 class="mb-0">Profile Details</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="profileForm">
+                                        <div class="mb-4">
+                                            <label for="profilePicture" class="form-label fw-bold">Profile Picture</label>
+                                            <div class="d-flex align-items-center">
+                                                <div class="me-3">
+                                                    <img src="https://via.placeholder.com/100" id="currentProfileImage" class="rounded-circle" width="100" height="100" alt="Current Profile Picture">
+                                                </div>
+                                                <div>
+                                                    <input class="form-control" type="file" id="profilePicture" accept="image/*">
+                                                    <div class="form-text">Recommended size: 300x300 pixels. Max file size: 2MB</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row mb-3">
+                                            <div class="col-md-6 mb-3 mb-md-0">
+                                                <label for="fullName" class="form-label">Full Name</label>
+                                                <input type="text" class="form-control" id="fullName" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="username" class="form-label">Username</label>
+                                                <input type="text" class="form-control" id="username" required>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row mb-3">
+                                            <div class="col-md-6 mb-3 mb-md-0">
+                                                <label for="email" class="form-label">Email Address</label>
+                                                <input type="email" class="form-control" id="email" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="phone" class="form-label">Phone Number</label>
+                                                <input type="tel" class="form-control" id="phone">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <label for="about" class="form-label">About Me</label>
+                                            <textarea class="form-control" id="about" rows="3"></textarea>
+                                        </div>
+                                        
+                                        <div class="text-end">
+                                            <button type="submit" class="btn btn-success" id="saveProfileBtn">
+                                                <span class="spinner-border spinner-border-sm d-none me-2" id="profileSpinner" role="status" aria-hidden="true"></span>
+                                                Save Changes
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Address Tab -->
+                        <div class="profile-tab" id="addressTab">
+                            <div class="card">
+                                <div class="card-header bg-white py-3">
+                                    <h5 class="mb-0">Address Information</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="addressForm">
+                                        <div class="mb-3">
+                                            <label for="streetAddress" class="form-label">Street Address</label>
+                                            <input type="text" class="form-control" id="streetAddress" required>
+                                        </div>
+                                        
+                                        <div class="row mb-3">
+                                            <div class="col-md-6 mb-3 mb-md-0">
+                                                <label for="city" class="form-label">City</label>
+                                                <input type="text" class="form-control" id="city" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="district" class="form-label">District</label>
+                                                <input type="text" class="form-control" id="district">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row mb-3">
+                                            <div class="col-md-6 mb-3 mb-md-0">
+                                                <label for="state" class="form-label">State</label>
+                                                <input type="text" class="form-control" id="state" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="pincode" class="form-label">Pincode</label>
+                                                <input type="text" class="form-control" id="pincode" required>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="text-end">
+                                            <button type="submit" class="btn btn-success" id="saveAddressBtn">
+                                                <span class="spinner-border spinner-border-sm d-none me-2" id="addressSpinner" role="status" aria-hidden="true"></span>
+                                                Save Changes
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Security Tab -->
+                        <div class="profile-tab" id="securityTab">
+                            <div class="card">
+                                <div class="card-header bg-white py-3">
+                                    <h5 class="mb-0">Security Settings</h5>
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="mb-3">Change Password</h6>
+                                    <form id="passwordForm">
+                                        <div class="mb-3">
+                                            <label for="currentPassword" class="form-label">Current Password</label>
+                                            <div class="input-group">
+                                                <input type="password" class="form-control" id="currentPassword" required>
+                                                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="currentPassword">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <label for="newPassword" class="form-label">New Password</label>
+                                            <div class="input-group">
+                                                <input type="password" class="form-control" id="newPassword" required>
+                                                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="newPassword">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </div>
+                                            <div class="form-text">Password must be at least 8 characters long and include a mix of letters, numbers, and special characters.</div>
+                                        </div>
+                                        
+                                        <div class="mb-4">
+                                            <label for="confirmPassword" class="form-label">Confirm New Password</label>
+                                            <div class="input-group">
+                                                <input type="password" class="form-control" id="confirmPassword" required>
+                                                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="confirmPassword">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="text-end">
+                                            <button type="submit" class="btn btn-success" id="savePasswordBtn">
+                                                <span class="spinner-border spinner-border-sm d-none me-2" id="passwordSpinner" role="status" aria-hidden="true"></span>
+                                                Update Password
+                                            </button>
+                                        </div>
+                                    </form>
+                                    
+                                    <hr class="my-4">
+                                    
+                                    <h6 class="mb-3">Account Security</h6>
+                                    <form id="securityForm">
+                                        <div class="mb-3 form-check">
+                                            <input type="checkbox" class="form-check-input" id="twoFactorAuth">
+                                            <label class="form-check-label" for="twoFactorAuth">Enable Two-Factor Authentication</label>
+                                        </div>
+                                        
+                                        <div class="mb-3 d-none" id="twoFactorSection">
+                                            <p class="text-muted small">Set up two-factor authentication to add an extra layer of security to your account.</p>
+                                            <button type="button" class="btn btn-outline-success btn-sm" id="setupTwoFactorBtn">
+                                                <i class="fas fa-shield-alt me-2"></i>Set Up Two-Factor Authentication
+                                            </button>
+                                        </div>
+                                        
+                                        <div class="mb-4 form-check">
+                                            <input type="checkbox" class="form-check-input" id="sessionNotifications">
+                                            <label class="form-check-label" for="sessionNotifications">Notify me about new logins to my account</label>
+                                        </div>
+                                        
+                                        <div class="text-end">
+                                            <button type="submit" class="btn btn-success" id="saveSecurityBtn">
+                                                <span class="spinner-border spinner-border-sm d-none me-2" id="securitySpinner" role="status" aria-hidden="true"></span>
+                                                Save Security Settings
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Notifications Tab -->
+                        <div class="profile-tab" id="notificationsTab">
+                            <div class="card">
+                                <div class="card-header bg-white py-3">
+                                    <h5 class="mb-0">Notification Preferences</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="notificationsForm">
+                                        <h6 class="mb-3">Email Notifications</h6>
+                                        <div class="mb-3 form-check">
+                                            <input type="checkbox" class="form-check-input" id="orderUpdates" checked>
+                                            <label class="form-check-label" for="orderUpdates">Order updates</label>
+                                        </div>
+                                        <div class="mb-3 form-check">
+                                            <input type="checkbox" class="form-check-input" id="productAlerts" checked>
+                                            <label class="form-check-label" for="productAlerts">Product alerts and availability</label>
+                                        </div>
+                                        <div class="mb-3 form-check">
+                                            <input type="checkbox" class="form-check-input" id="farmUpdates" checked>
+                                            <label class="form-check-label" for="farmUpdates">Farmer updates and newsletters</label>
+                                        </div>
+                                        <div class="mb-4 form-check">
+                                            <input type="checkbox" class="form-check-input" id="promotions">
+                                            <label class="form-check-label" for="promotions">Promotions and special offers</label>
+                                        </div>
+                                        
+                                        <h6 class="mb-3">Push Notifications</h6>
+                                        <div class="mb-3 form-check">
+                                            <input type="checkbox" class="form-check-input" id="pushOrderUpdates" checked>
+                                            <label class="form-check-label" for="pushOrderUpdates">Order status changes</label>
+                                        </div>
+                                        <div class="mb-3 form-check">
+                                            <input type="checkbox" class="form-check-input" id="pushMessages">
+                                            <label class="form-check-label" for="pushMessages">New messages</label>
+                                        </div>
+                                        <div class="mb-4 form-check">
+                                            <input type="checkbox" class="form-check-input" id="pushPromotions">
+                                            <label class="form-check-label" for="pushPromotions">Promotions and offers</label>
+                                        </div>
+                                        
+                                        <div class="text-end">
+                                            <button type="submit" class="btn btn-success" id="saveNotificationsBtn">
+                                                <span class="spinner-border spinner-border-sm d-none me-2" id="notificationsSpinner" role="status" aria-hidden="true"></span>
+                                                Save Notification Settings
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Preferences Tab -->
+                        <div class="profile-tab" id="preferencesTab">
+                            <div class="card">
+                                <div class="card-header bg-white py-3">
+                                    <h5 class="mb-0">Preferences</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="preferencesForm">
+                                        <h6 class="mb-3">Display Settings</h6>
+                                        <div class="mb-3">
+                                            <label for="language" class="form-label">Language</label>
+                                            <select class="form-select" id="language">
+                                                <option value="en">English</option>
+                                                <option value="hi">Hindi</option>
+                                                <option value="ta">Tamil</option>
+                                                <option value="te">Telugu</option>
+                                                <option value="kn">Kannada</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <h6 class="mb-3 mt-4">Product Preferences</h6>
+                                        <div class="mb-3">
+                                            <label class="form-label">Preferred Product Categories</label>
+                                            <div class="row">
+                                                <div class="col-md-4 mb-2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="preferFruits" checked>
+                                                        <label class="form-check-label" for="preferFruits">Fruits</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 mb-2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="preferVegetables" checked>
+                                                        <label class="form-check-label" for="preferVegetables">Vegetables</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 mb-2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="preferDairy" checked>
+                                                        <label class="form-check-label" for="preferDairy">Dairy</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 mb-2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="preferPoultry">
+                                                        <label class="form-check-label" for="preferPoultry">Poultry</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 mb-2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="preferGrains">
+                                                        <label class="form-check-label" for="preferGrains">Grains</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 mb-2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="preferOther">
+                                                        <label class="form-check-label" for="preferOther">Other</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3 form-check">
+                                            <input type="checkbox" class="form-check-input" id="preferOrganic" checked>
+                                            <label class="form-check-label" for="preferOrganic">Prefer organic products</label>
+                                        </div>
+                                        
+                                        <div class="text-end">
+                                            <button type="submit" class="btn btn-success" id="savePreferencesBtn">
+                                                <span class="spinner-border spinner-border-sm d-none me-2" id="preferencesSpinner" role="status" aria-hidden="true"></span>
+                                                Save Preferences
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Farm Details Tab (Farmer Only) -->
+                        <div class="profile-tab farmer-only" id="farmDetailsTab">
+                            <div class="card">
+                                <div class="card-header bg-white py-3">
+                                    <h5 class="mb-0">Farm Details</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="farmDetailsForm">
+                                        <div class="mb-3">
+                                            <label for="farmName" class="form-label">Farm Name</label>
+                                            <input type="text" class="form-control" id="farmName" required>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <label for="farmDescription" class="form-label">Farm Description</label>
+                                            <textarea class="form-control" id="farmDescription" rows="4" required></textarea>
+                                        </div>
+                                        
+                                        <div class="mb-4">
+                                            <label for="farmingTypes" class="form-label">Types of Farming</label>
+                                            <div class="row">
+                                                <div class="col-md-4 mb-2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="growVegetables" checked>
+                                                        <label class="form-check-label" for="growVegetables">Vegetables</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 mb-2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="growFruits" checked>
+                                                        <label class="form-check-label" for="growFruits">Fruits</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 mb-2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="growGrains">
+                                                        <label class="form-check-label" for="growGrains">Grains</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 mb-2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="haveDairy">
+                                                        <label class="form-check-label" for="haveDairy">Dairy</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 mb-2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="havePoultry">
+                                                        <label class="form-check-label" for="havePoultry">Poultry</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 mb-2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="otherFarming">
+                                                        <label class="form-check-label" for="otherFarming">Other</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <h6 class="mb-3">Farm Photos</h6>
+                                        <div class="mb-3">
+                                            <div class="row g-3" id="farmPhotosList">
+                                                <div class="col-md-4">
+                                                    <div class="farm-photo-card">
+                                                        <img src="https://via.placeholder.com/150" class="img-fluid rounded" alt="Farm Photo">
+                                                        <button type="button" class="btn-close remove-photo" aria-label="Remove"></button>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="add-photo-card d-flex align-items-center justify-content-center h-100 border rounded p-3">
+                                                        <div class="text-center">
+                                                            <i class="fas fa-plus fa-2x text-muted mb-2"></i>
+                                                            <p class="mb-0 small text-muted">Add Photo</p>
+                                                            <input type="file" class="d-none" id="addFarmPhoto" accept="image/*">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-text">You can upload up to 6 photos of your farm. Maximum file size: 5MB each.</div>
+                                        </div>
+                                        
+                                        <div class="text-end">
+                                            <button type="submit" class="btn btn-success" id="saveFarmDetailsBtn">
+                                                <span class="spinner-border spinner-border-sm d-none me-2" id="farmDetailsSpinner" role="status" aria-hidden="true"></span>
+                                                Save Farm Details
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Farming Practices Tab (Farmer Only) -->
+                        <div class="profile-tab farmer-only" id="farmingPracticesTab">
+                            <div class="card">
+                                <div class="card-header bg-white py-3">
+                                    <h5 class="mb-0">Farming Practices</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="farmingPracticesForm">
+                                        <div class="mb-3">
+                                            <label class="form-label">Farming Methods</label>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="organicFarming" checked>
+                                                <label class="form-check-label" for="organicFarming">Organic Farming</label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="traditionalFarming" checked>
+                                                <label class="form-check-label" for="traditionalFarming">Traditional Farming</label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="noChemicals">
+                                                <label class="form-check-label" for="noChemicals">No Chemical Pesticides</label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="naturalFertilizers">
+                                                <label class="form-check-label" for="naturalFertilizers">Natural Fertilizers Only</label>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <label for="farmingPracticesDescription" class="form-label">Description of Farming Practices</label>
+                                            <textarea class="form-control" id="farmingPracticesDescription" rows="4" placeholder="Describe your farming practices in detail..."></textarea>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <label for="certifications" class="form-label">Certifications (if any)</label>
+                                            <input type="text" class="form-control" id="certifications" placeholder="e.g., Organic Certification, APEDA Certificate">
+                                        </div>
+                                        
+                                        <div class="text-end">
+                                            <button type="submit" class="btn btn-success" id="saveFarmingPracticesBtn">
+                                                <span class="spinner-border spinner-border-sm d-none me-2" id="farmingPracticesSpinner" role="status" aria-hidden="true"></span>
+                                                Save Farming Practices
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Billing Information Tab (Buyer Only) -->
+                        <div class="profile-tab buyer-only" id="billingTab">
+                            <div class="card">
+                                <div class="card-header bg-white py-3">
+                                    <h5 class="mb-0">Billing Information</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="billingForm">
+                                        <div class="mb-3">
+                                            <label for="billingName" class="form-label">Billing Name</label>
+                                            <input type="text" class="form-control" id="billingName" required>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <label for="billingAddress" class="form-label">Billing Address</label>
+                                            <textarea class="form-control" id="billingAddress" rows="2" required></textarea>
+                                        </div>
+                                        
+                                        <div class="row mb-3">
+                                            <div class="col-md-6 mb-3 mb-md-0">
+                                                <label for="billingCity" class="form-label">City</label>
+                                                <input type="text" class="form-control" id="billingCity" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="billingState" class="form-label">State</label>
+                                                <input type="text" class="form-control" id="billingState" required>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row mb-3">
+                                            <div class="col-md-6 mb-3 mb-md-0">
+                                                <label for="billingPincode" class="form-label">Pincode</label>
+                                                <input type="text" class="form-control" id="billingPincode" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="billingPhone" class="form-label">Phone Number</label>
+                                                <input type="tel" class="form-control" id="billingPhone" required>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3 form-check">
+                                            <input type="checkbox" class="form-check-input" id="sameAsShipping" checked>
+                                            <label class="form-check-label" for="sameAsShipping">Use this as my default shipping address</label>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <label for="gstNumber" class="form-label">GST Number (for businesses)</label>
+                                            <input type="text" class="form-control" id="gstNumber">
+                                        </div>
+                                        
+                                        <div class="text-end">
+                                            <button type="submit" class="btn btn-success" id="saveBillingBtn">
+                                                <span class="spinner-border spinner-border-sm d-none me-2" id="billingSpinner" role="status" aria-hidden="true"></span>
+                                                Save Billing Information
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Methods Tab (Buyer Only) -->
+                        <div class="profile-tab buyer-only" id="paymentMethodsTab">
+                            <div class="card">
+                                <div class="card-header bg-white py-3">
+                                    <h5 class="mb-0">Payment Methods</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="saved-cards mb-4">
+                                        <h6 class="mb-3">Saved Cards</h6>
+                                        <div class="row g-3" id="savedCardsList">
+                                            <div class="col-md-6">
+                                                <div class="card payment-card h-100">
+                                                    <div class="card-body">
+                                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                                            <span><i class="fab fa-cc-visa fa-2x text-primary"></i></span>
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="radio" name="defaultCard" id="defaultCard1" checked>
+                                                                <label class="form-check-label small" for="defaultCard1">Default</label>
+                                                            </div>
+                                                        </div>
+                                                        <p class="mb-1">**** **** **** 1234</p>
+                                                        <p class="mb-1 small">John Doe</p>
+                                                        <p class="mb-0 small text-muted">Expires: 12/25</p>
+                                                    </div>
+                                                    <div class="card-footer bg-white py-2 d-flex justify-content-end">
+                                                        <button class="btn btn-sm btn-outline-danger me-2">
+                                                            <i class="fas fa-trash-alt me-1"></i>Remove
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-secondary">
+                                                            <i class="fas fa-edit me-1"></i>Edit
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-md-6">
+                                                <div class="card payment-card h-100">
+                                                    <div class="card-body">
+                                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                                            <span><i class="fab fa-cc-mastercard fa-2x text-danger"></i></span>
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="radio" name="defaultCard" id="defaultCard2">
+                                                                <label class="form-check-label small" for="defaultCard2">Default</label>
+                                                            </div>
+                                                        </div>
+                                                        <p class="mb-1">**** **** **** 5678</p>
+                                                        <p class="mb-1 small">John Doe</p>
+                                                        <p class="mb-0 small text-muted">Expires: 09/26</p>
+                                                    </div>
+                                                    <div class="card-footer bg-white py-2 d-flex justify-content-end">
+                                                        <button class="btn btn-sm btn-outline-danger me-2">
+                                                            <i class="fas fa-trash-alt me-1"></i>Remove
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-secondary">
+                                                            <i class="fas fa-edit me-1"></i>Edit
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="add-new-card">
+                                        <h6 class="mb-3">Add New Card</h6>
+                                        <form id="newCardForm">
+                                            <div class="mb-3">
+                                                <label for="cardNumber" class="form-label">Card Number</label>
+                                                <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                                            </div>
+                                            
+                                            <div class="row mb-3">
+                                                <div class="col-md-6 mb-3 mb-md-0">
+                                                    <label for="cardName" class="form-label">Name on Card</label>
+                                                    <input type="text" class="form-control" id="cardName" required>
+                                                </div>
+                                                <div class="col-md-3 mb-3 mb-md-0">
+                                                    <label for="expiryDate" class="form-label">Expiry Date</label>
+                                                    <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY" required>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label for="cvv" class="form-label">CVV</label>
+                                                    <input type="text" class="form-control" id="cvv" placeholder="123" required>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-3 form-check">
+                                                <input type="checkbox" class="form-check-input" id="makeDefaultCard">
+                                                <label class="form-check-label" for="makeDefaultCard">Make this my default payment method</label>
+                                            </div>
+                                            
+                                            <div class="text-end">
+                                                <button type="submit" class="btn btn-success" id="addCardBtn">
+                                                    <span class="spinner-border spinner-border-sm d-none me-2" id="cardSpinner" role="status" aria-hidden="true"></span>
+                                                    Add Card
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Delete Account Modal -->
+    <div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-labelledby="deleteAccountModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteAccountModalLabel">Delete Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        This action is permanent and cannot be undone.
+                    </div>
+                    <p>Are you sure you want to delete your account? This will permanently remove all your data from our system.</p>
+                    
+                    <form id="deleteAccountForm">
+                        <div class="mb-3">
+                            <label for="deleteConfirmPassword" class="form-label">Please enter your password to confirm:</label>
+                            <input type="password" class="form-control" id="deleteConfirmPassword" required>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="deleteConfirmCheck" required>
+                            <label class="form-check-label" for="deleteConfirmCheck">
+                                I understand that this action is permanent and cannot be undone.
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteAccountBtn">
+                        <span class="spinner-border spinner-border-sm d-none me-2" id="deleteAccountSpinner" role="status" aria-hidden="true"></span>
+                        Delete My Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="mb-3">Farm Connect</h5>
+                    <p>Connecting farmers and buyers directly for fresher food and fairer prices.</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white">Home</a></li>
+                        <li><a href="marketplace.html" class="text-white">Marketplace</a></li>
+                        <li><a href="farmers.html" class="text-white">Farmers</a></li>
+                        <li><a href="about.html" class="text-white">About Us</a></li>
+                        <li><a href="contact.html" class="text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="mb-3">For Farmers</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="register.html?type=farmer" class="text-white">Join as Farmer</a></li>
+                        <li><a href="#" class="text-white">Seller Guidelines</a></li>
+                        <li><a href="#" class="text-white">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="mb-3">Contact Us</h5>
+                    <ul class="list-unstyled contact-info">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Farm Way, Bangalore, India</li>
+                        <li><i class="fas fa-phone me-2"></i> +91 8800990077</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@farmconnect.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-4 pt-4 text-center">
+                <p class="mb-0">&copy; 2025 Farm Connect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
